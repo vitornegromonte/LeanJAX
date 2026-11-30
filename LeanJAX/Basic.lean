@@ -79,4 +79,63 @@ def Tensor.sub? (a b : Tensor) : Except String Tensor :=
 def Tensor.mul? (a b : Tensor) : Except String Tensor :=
   zipWith? (· * ·) a b
 
+/-- Matrix multiplication of two rank-2 tensors: `(m, k) × (k, n) → (m, n)`. -/
+def Tensor.matmul? (a b : Tensor) : Except String Tensor :=
+  match a.shape.dims, b.shape.dims with
+  | [m, k], [k2, n] =>
+    if k = k2 then
+      -- shortcut: trusts the shape invariant, as in transpose2D?.
+      let data := Id.run do
+        let mut out : Array Float := Array.mkEmpty (m * n)
+        for i in [0:m] do
+          for j in [0:n] do
+            let mut s : Float := 0.0
+            for p in [0:k] do
+              s := s + a.data[i * k + p]! * b.data[p * n + j]!
+            out := out.push s
+        return out
+      .ok ⟨⟨[m, n]⟩, data⟩
+    else
+      .error s!"matmul inner dimensions differ: {a.shape.dims} and {b.shape.dims}"
+  | _, _ => .error s!"matmul needs two rank-2 tensors, got {a.shape.dims} and {b.shape.dims}"
+
+/-- Sum of all elements. -/
+def Tensor.sum (t : Tensor) : Float :=
+  t.data.foldl (· + ·) 0.0
+
+/-- Mean of all elements; errors on an empty tensor. -/
+def Tensor.mean? (t : Tensor) : Except String Float :=
+  if t.numel = 0 then
+    .error "mean of an empty tensor"
+  else
+    .ok (t.sum / t.numel.toFloat)
+
+/-- Softmax over the last axis, independently for each block of elements. -/
+def Tensor.softmax? (t : Tensor) : Except String Tensor :=
+  match t.shape.dims.reverse with
+  | [] => .error "softmax needs at least one axis"
+  | n :: _ =>
+    if n = 0 then
+      .error "softmax over an empty axis is undefined"
+    else
+      -- shortcut: trusts the shape invariant, so `numel` divides by the last axis exactly.
+      let rows := t.numel / n
+      let data := Id.run do
+        let mut out : Array Float := Array.mkEmpty t.numel
+        for r in [0:rows] do
+          let base := r * n
+          let mut mx := t.data[base]!
+          for j in [1:n] do
+            mx := max mx t.data[base + j]!
+          let mut exps : Array Float := Array.mkEmpty n
+          let mut denom : Float := 0.0
+          for j in [0:n] do
+            let e := Float.exp (t.data[base + j]! - mx)
+            exps := exps.push e
+            denom := denom + e
+          for j in [0:n] do
+            out := out.push (exps[j]! / denom)
+        return out
+      .ok ⟨t.shape, data⟩
+
 end LeanJAX
