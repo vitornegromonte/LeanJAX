@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "LeanJAX",
+ "options": {},
+ "name": "LeanJAX",
+ "isModule": false,
+ "importArts":
+ {"LeanJAX.Basic":
+  [["/home/vitor/development/LeanJAX/.lake/build/lib/lean/LeanJAX/Basic.olean"]]},
+ "dynlibs": []}

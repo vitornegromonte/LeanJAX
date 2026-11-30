@@ -1,0 +1,10 @@
+name = "LeanJAX"
+version = "0.1.0"
+defaultTargets = ["leanjax"]
+
+[[lean_lib]]
+name = "LeanJAX"
+
+[[lean_exe]]
+name = "leanjax"
+root = "Main"

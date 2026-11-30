@@ -1,0 +1,31 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["09963e754f079739.olean"],
+  "m": false,
+  "i": "3b0ddc6d7cbe8731.ilean",
+  "c": "869a582a4d780d87.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/vitor/development/LeanJAX/.lake/build/lib/lean /home/vitor/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/vitor/development/LeanJAX/LeanJAX.lean -o /home/vitor/development/LeanJAX/.lake/build/lib/lean/LeanJAX.olean -i /home/vitor/development/LeanJAX/.lake/build/lib/lean/LeanJAX.ilean -c /home/vitor/development/LeanJAX/.lake/build/ir/LeanJAX.c --setup /home/vitor/development/LeanJAX/.lake/build/ir/LeanJAX.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["LeanJAX/LeanJAX:extraDep", [["@LeanJAX:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["LeanJAX.Basic transitive imports (legacy)", "00000000000006bb"],
+      ["LeanJAX.Basic:importAllArts", "9dd5d0d8473dc8c1"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["/home/vitor/development/LeanJAX/LeanJAX.lean", "2424215298d1ea1f"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: LeanJAX", "3efad2921437c58a"],
+  ["Package.id?: (some LeanJAX)", "ec8255f173d3c097"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "4f16e1689f844199"}

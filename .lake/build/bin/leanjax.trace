@@ -1,0 +1,23 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs": "752b9d391d0252b2",
+ "log":
+ [{"message":
+   ".> /home/vitor/.elan/toolchains/leanprover--lean4---v4.36.0/bin/clang -o /home/vitor/development/LeanJAX/.lake/build/bin/leanjax @/home/vitor/development/LeanJAX/.lake/build/bin/leanjax.rsp",
+   "level": "trace"}],
+ "inputs":
+ [["Main:linkInfo",
+   [["Module.moreLinkObjs",
+     [["/home/vitor/development/LeanJAX/.lake/build/ir/Main.c.o.export",
+       "a3af65830effaf20"],
+      ["/home/vitor/development/LeanJAX/.lake/build/ir/LeanJAX/Basic.c.o.export",
+       "de9de5a43e104272"],
+      ["/home/vitor/development/LeanJAX/.lake/build/ir/LeanJAX.c.o.export",
+       "a0b576748e8234d8"]]],
+    ["Module.moreLinkLibs", "00000000000006bb"],
+    ["Module.moreLinkArgs: #[]", "00000000000006bb"]]],
+  ["LeanExe.exeOnlyLinkArgs: #[]", "00000000000006bb"],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["x86_64-unknown-linux-gnu", "53a0e8937c307c28"]],
+ "depHash": "ec54993449ebb9bb"}

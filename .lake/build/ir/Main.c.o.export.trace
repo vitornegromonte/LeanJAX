@@ -1,0 +1,18 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs": "a3af65830effaf20.o",
+ "log":
+ [{"message":
+   ".> /home/vitor/.elan/toolchains/leanprover--lean4---v4.36.0/bin/clang -c -o /home/vitor/development/LeanJAX/.lake/build/ir/Main.c.o.export /home/vitor/development/LeanJAX/.lake/build/ir/Main.c -I /home/vitor/.elan/toolchains/leanprover--lean4---v4.36.0/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument --sysroot /home/vitor/.elan/toolchains/leanprover--lean4---v4.36.0 -nostdinc -isystem /home/vitor/.elan/toolchains/leanprover--lean4---v4.36.0/include/clang -O3 -DNDEBUG -DLEAN_EXPORTING",
+   "level": "trace"}],
+ "inputs":
+ [["Main:c",
+   [["/home/vitor/development/LeanJAX/.lake/build/ir/Main.c",
+     "b7e97710932f5f22"],
+    ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+     "bd5dd4b1191d6a49"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["traceArgs: #[-O3, -DNDEBUG, -DLEAN_EXPORTING]", "c1efb66122fb2b9a"],
+  ["x86_64-unknown-linux-gnu", "53a0e8937c307c28"]],
+ "depHash": "9111867dccd3431d"}
