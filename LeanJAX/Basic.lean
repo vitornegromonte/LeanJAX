@@ -49,4 +49,34 @@ def Tensor.transpose2D? (t : Tensor) : Except String Tensor :=
     .ok ⟨⟨[n, m]⟩, data⟩
   | _ => .error s!"transpose2D needs a rank-2 tensor, got {t.shape.dims}"
 
+/-- Apply `f` to every element; the shape is unchanged. -/
+def Tensor.map (t : Tensor) (f : Float → Float) : Tensor :=
+  ⟨t.shape, t.data.map f⟩
+
+/-- Add a scalar to every element; the shape is unchanged. -/
+def Tensor.addScalar (t : Tensor) (x : Float) : Tensor :=
+  t.map (· + x)
+
+/-- Multiply every element by a scalar; the shape is unchanged. -/
+def Tensor.mulScalar (t : Tensor) (x : Float) : Tensor :=
+  t.map (· * x)
+
+private def zipWith? (f : Float → Float → Float) (a b : Tensor) : Except String Tensor :=
+  if a.shape = b.shape then
+    .ok ⟨a.shape, a.data.zipWith f b.data⟩
+  else
+    .error s!"shape mismatch: {a.shape.dims} vs {b.shape.dims}"
+
+/-- Elementwise addition; both shapes must be equal. -/
+def Tensor.add? (a b : Tensor) : Except String Tensor :=
+  zipWith? (· + ·) a b
+
+/-- Elementwise subtraction; both shapes must be equal. -/
+def Tensor.sub? (a b : Tensor) : Except String Tensor :=
+  zipWith? (· - ·) a b
+
+/-- Elementwise multiplication; both shapes must be equal. -/
+def Tensor.mul? (a b : Tensor) : Except String Tensor :=
+  zipWith? (· * ·) a b
+
 end LeanJAX

@@ -36,3 +36,20 @@ private def t1 : Tensor := ⟨⟨[3]⟩, #[1.0, 2.0, 3.0]⟩
     | .error _ => false
   | .error _ => false
 #guard !(Tensor.transpose2D? t1).isOk
+
+private def a22 : Tensor := ⟨⟨[2, 2]⟩, #[1.0, 2.0, 3.0, 4.0]⟩
+private def b22 : Tensor := ⟨⟨[2, 2]⟩, #[10.0, 20.0, 30.0, 40.0]⟩
+
+#guard match Tensor.add? a22 b22 with
+  | .ok t => t.shape.dims == [2, 2] && t.data == #[11.0, 22.0, 33.0, 44.0]
+  | .error _ => false
+#guard match Tensor.sub? b22 a22 with
+  | .ok t => t.data == #[9.0, 18.0, 27.0, 36.0]
+  | .error _ => false
+#guard match Tensor.mul? a22 b22 with
+  | .ok t => t.data == #[10.0, 40.0, 90.0, 160.0]
+  | .error _ => false
+#guard !(Tensor.add? a22 t23).isOk
+#guard (a22.addScalar 1.0).data == #[2.0, 3.0, 4.0, 5.0]
+#guard (a22.mulScalar 2.0).data == #[2.0, 4.0, 6.0, 8.0]
+#guard (a22.mulScalar 2.0).shape.dims == [2, 2]
