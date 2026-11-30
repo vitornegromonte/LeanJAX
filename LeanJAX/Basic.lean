@@ -27,4 +27,26 @@ def Tensor.ofArray? (dims : List Nat) (data : Array Float) : Except String Tenso
 def Tensor.get? (t : Tensor) (i : Nat) : Option Float :=
   t.data[i]?
 
+/-- Reinterpret the data with a new shape; the element count must match. -/
+def Tensor.reshape? (t : Tensor) (dims : List Nat) : Except String Tensor :=
+  let shape : Shape := ⟨dims⟩
+  if t.numel = shape.numel then
+    .ok ⟨shape, t.data⟩
+  else
+    .error s!"cannot reshape {t.shape.dims} ({t.numel} elements) to {dims} ({shape.numel} elements)"
+
+/-- Transpose a rank-2 tensor. -/
+def Tensor.transpose2D? (t : Tensor) : Except String Tensor :=
+  match t.shape.dims with
+  | [m, n] =>
+    -- shortcut: trusts the shape invariant; make the constructor private when other modules build tensors directly.
+    let data := Id.run do
+      let mut out : Array Float := Array.mkEmpty (m * n)
+      for c in [0:n] do
+        for r in [0:m] do
+          out := out.push t.data[r * n + c]!
+      return out
+    .ok ⟨⟨[n, m]⟩, data⟩
+  | _ => .error s!"transpose2D needs a rank-2 tensor, got {t.shape.dims}"
+
 end LeanJAX
